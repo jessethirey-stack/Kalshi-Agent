@@ -1,0 +1,65 @@
+name: Daily Kalshi brief
+
+on:
+  schedule:
+    - cron: "30 15 * * *"   # 15:30 UTC = 7:30 AM Pacific (8:30 AM in summer)
+  workflow_dispatch:
+    inputs:
+      mock:
+        description: "Test with fake data (no AI cost, still emails you)"
+        type: boolean
+        default: false
+      check_kalshi:
+        description: "Check the Kalshi data feed (no AI cost, no trades, emails you a report)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kalshi-daily
+  cancel-in-progress: false
+
+jobs:
+  brief:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run daily Kalshi brief
+        env:
+          MARKET_SOURCE: kalshi
+          LEDGER_PATH: data/ledger.json
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          EMAIL_TO: ${{ vars.EMAIL_TO }}
+          USE_WEB_SEARCH: ${{ vars.USE_WEB_SEARCH }}
+          SHORTLIST_SIZE: ${{ vars.SHORTLIST_SIZE }}
+          USE_BATCH: ${{ vars.USE_BATCH }}
+          USE_CACHE: ${{ vars.USE_CACHE }}
+          EXCLUDE_CATEGORIES: ${{ vars.KALSHI_EXCLUDE_CATEGORIES }}
+        run: |
+          if [ "${{ inputs.mock }}" = "true" ]; then
+            python main.py --mock
+          elif [ "${{ inputs.check_kalshi }}" = "true" ]; then
+            python main.py --check-kalshi
+          else
+            python main.py
+          fi
+
+      - name: Save the Kalshi ledger (the memory of past trades)
+        if: ${{ inputs.mock != true && inputs.check_kalshi != true }}
+        run: |
+          git config user.name "polymarket-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/ledger.json
+          git diff --cached --quiet || git commit -m "Update Kalshi ledger $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase && git push && break || sleep 5; done
+
