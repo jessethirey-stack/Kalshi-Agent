@@ -1,0 +1,102 @@
+import json, os, tempfile, unittest
+from datetime import datetime, timedelta, timezone
+import config, kalshi, scanner, strategy
+from ledger import Ledger
+
+
+def mkt(**kw):
+    d = {"ticker": "KXFOO-1", "event_ticker": "KXFOO", "status": "active", "market_type": "binary",
+         "yes_bid_dollars": "0.4000", "yes_ask_dollars": "0.4400", "last_price_dollars": "0.4200",
+         "volume_24h_fp": "5000.00", "volume_fp": "20000.00", "yes_sub_title": "Above 3%",
+         "close_time": (datetime.now(timezone.utc) + timedelta(days=10)).strftime("%Y-%m-%dT%H:%M:%SZ"), "rules_primary": "Resolves yes if X."}
+    d.update(kw)
+    return d
+
+EV = {"event_ticker": "KXFOO", "series_ticker": "KXFOO", "title": "Will inflation be high?"}
+
+
+class KalshiTests(unittest.TestCase):
+    def test_normal_market(self):
+        m, why = kalshi.normalize_kalshi(mkt(), EV, {"category": "Economics", "fee_multiplier": 1.0})
+        self.assertIsNone(why)
+        self.assertEqual(m["venue"], "kalshi")
+        self.assertAlmostEqual(m["yes_price"], 0.42)
+        self.assertAlmostEqual(m["yes_ask"], 0.44)
+        self.assertAlmostEqual(m["volume_24h"], 5000 * 0.42)
+        self.assertEqual(m["fee_coefficient"], 0.07)
+        self.assertIn("Above 3%", m["question"])
+        self.assertIn("Resolves yes", m["description"])
+        self.assertFalse(m["closed"])
+
+    def test_skips(self):
+        for raw, expect in [(mkt(mve_collection_ticker="X"), "combo"), (mkt(market_type="scalar"), "Yes/No"),
+                            (mkt(status="closed"), "status"), (mkt(yes_bid_dollars="0.0000", yes_ask_dollars="1.0000"), "quotes"),
+                            (mkt(yes_ask_dollars=None), "quotes")]:
+            m, why = kalshi.normalize_kalshi(raw, EV, {})
+            self.assertIsNone(m)
+            self.assertIn(expect, why)
+
+    def test_sports_excluded_but_still_trackable(self):
+        m, why = kalshi.normalize_kalshi(mkt(), EV, {"category": "Sports"})
+        self.assertIsNone(m); self.assertIn("sports", why)
+        m, _ = kalshi.normalize_kalshi(mkt(), EV, {"category": "Sports"}, tracking=True)
+        self.assertIsNotNone(m)
+
+    def test_settlement(self):
+        for res, price in (("yes", 1.0), ("no", 0.0)):
+            m, _ = kalshi.normalize_kalshi(mkt(status="finalized", result=res, last_price_dollars="0.5"), EV, {}, tracking=True)
+            self.assertEqual(m["yes_price"], price)
+            from ledger import is_resolved
+            self.assertTrue(is_resolved(m))
+        m, _ = kalshi.normalize_kalshi(mkt(status="determined", result="scalar"), EV, {}, tracking=True)
+        self.assertTrue(m["resolved_unclear"])
+        m, _ = kalshi.normalize_kalshi(mkt(status="closed", last_price_dollars="0.99"), EV, {}, tracking=True)
+        from ledger import is_resolved
+        self.assertFalse(is_resolved(m))   # closed but not yet determined: wait for the result
+
+    def test_fee_multiplier(self):
+        m, _ = kalshi.normalize_kalshi(mkt(), EV, {"fee_multiplier": 0.5})
+        self.assertAlmostEqual(m["fee_coefficient"], 0.035)
+        self.assertAlmostEqual(strategy.fee_per_share(m, 0.5), 0.035 * 0.25, places=4)
+
+    def test_shortlist_one_per_event(self):
+        ms = []
+        for i, vol in enumerate(("9000", "8000", "7000")):
+            m, _ = kalshi.normalize_kalshi(mkt(ticker=f"KXFOO-{i}", volume_24h_fp=vol), EV, {})
+            ms.append(m)
+        other = dict(EV, event_ticker="KXBAR")
+        m, _ = kalshi.normalize_kalshi(mkt(ticker="KXBAR-1", event_ticker="KXBAR", volume_24h_fp="100000"), other, {})
+        ms.append(m)
+        short, _, _ = scanner.shortlist(ms, set(), {})
+        self.assertEqual(sorted(x["event"] for x in short), ["KXBAR", "KXFOO"])
+        self.assertEqual([x["id"] for x in short if x["event"] == "KXFOO"], ["KXFOO-0"])
+
+    def test_fetch_candidates_and_dispatch(self):
+        old = scanner._fetch, kalshi._fetch, config.MARKET_SOURCE
+        pages = {None: ([dict(EV, markets=[mkt(), mkt(ticker="S-1", event_ticker="S")])], "c2"),
+                 "c2": ([dict(EV, series_ticker="KXSP", markets=[mkt(ticker="Y-1")])], "")}
+        def fake(url, params=None):
+            if url.endswith("/series"):
+                return {"series": [{"ticker": "KXFOO", "category": "Economics", "fee_multiplier": 1},
+                                   {"ticker": "KXSP", "category": "Sports"}]}
+            if url.endswith("/events"):
+                ev, cur = pages[(params or {}).get("cursor")]
+                return {"events": ev, "cursor": cur}
+            if "/markets/" in url:
+                return {"market": mkt(status="finalized", result="yes")}
+        kalshi._fetch = fake
+        config.MARKET_SOURCE = "kalshi"
+        orig_sleep = kalshi.time.sleep; kalshi.time.sleep = lambda s: None
+        try:
+            out = scanner.fetch_candidates()
+            self.assertEqual(len(out), 2)               # the Sports series market was excluded
+            self.assertEqual(scanner.SCAN_STATS["source"], "kalshi")
+            self.assertEqual(scanner.SCAN_STATS["skipped"], {"excluded category: sports": 1})
+            self.assertTrue(scanner.fetch_market("KXFOO-1", "kalshi")["closed"])
+        finally:
+            kalshi._fetch, config.MARKET_SOURCE = old[1], old[2]
+            kalshi.time.sleep = orig_sleep
+
+
+if __name__ == "__main__":
+    unittest.main()
