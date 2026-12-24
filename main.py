@@ -205,6 +205,7 @@ def check_kalshi(send_email):
     lines += [
         "SUMMARY (full scan, as the daily run would do it)",
         f"  Markets fetched (closing within {config.KALSHI_CLOSE_WINDOW_DAYS} days, combos excluded): {ss.get('fetched')}",
+        f"  Scan complete?                {'NO - stopped at the page limit, some markets were not seen' if ss.get('truncated') else 'yes'}",
         f"  Usable by the program:        {len(markets)}",
         f"  Skipped:                      {top(Counter(ss.get('skipped', {})), 8)}",
         f"  Passing our filters:          {len(passing)}   (one per event: shortlist would be {len(short)})",

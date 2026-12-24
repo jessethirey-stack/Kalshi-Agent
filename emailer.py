@@ -70,6 +70,8 @@ def _scan_line(ss):
     if ss.get("categories"):
         line += " Usable by category: " + ", ".join(
             f"{k} {v}" for k, v in sorted(ss["categories"].items(), key=lambda kv: -kv[1])[:8]) + "."
+    if ss.get("truncated"):
+        line += " Note: the scan stopped at its page limit, so some markets were not seen."
     return line
 
 

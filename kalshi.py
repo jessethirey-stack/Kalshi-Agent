@@ -164,6 +164,7 @@ def fetch_candidates_kalshi(keep=None):
         if not cursor:
             break
         time.sleep(0.2)   # be polite to the public API
+    truncated = bool(cursor)   # still more pages when we hit our page limit
     if fetched == 0:
         raise RuntimeError("Kalshi returned no markets (the API may have changed or be down)")
 
@@ -180,7 +181,7 @@ def fetch_candidates_kalshi(keep=None):
     cats = Counter(m["category"] or "unknown" for m in final)
     scanner.SCAN_STATS.clear()
     scanner.SCAN_STATS.update(fetched=fetched, usable=len(final), skipped=dict(skipped), source="kalshi",
-                              categories=dict(cats))
+                              categories=dict(cats), truncated=truncated)
     return final
 
 
