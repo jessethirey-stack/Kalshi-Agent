@@ -1,0 +1,182 @@
+{
+  "starting_bankroll": 1500.0,
+  "cash": 1400.0,
+  "positions": [
+    {
+      "id": 1,
+      "market_id": "KXTRUMPADMINLEAVE-26DEC31-MWAL",
+      "venue": "kalshi",
+      "ref": "KXTRUMPADMINLEAVE-26DEC31-MWAL",
+      "question": "Who will leave their role in the Trump administration in 2026?: Mike Waltz",
+      "url": "https://kalshi.com/markets/kxtrumpadminleave",
+      "side": "YES",
+      "entry_price": 0.7247,
+      "stake": 25.0,
+      "shares": 34.49703325514006,
+      "p_model": 0.8533,
+      "edge": 0.1286,
+      "reasoning": "news_analyst: Waltz becomes press secretary Jan 1, and CFR reports he is scheduled to leave the UN post Dec 31, inside the window. The main risk is that his resignation is formally effective Jan 1, which would resolve No. | base_rate: Trump announced Waltz becomes press secretary Jan 1. CFR reports he is scheduled to leave the UN post December 31, and the Washington Post says he leaves at year-end. Main risk is the formal departure date landing on Jan 1 or slipping. | skeptic: Multiple outlets (CFR, Washington Times, Fox) report Waltz is scheduled to leave the UN post on Dec 31/end of December, starting as press secretary Jan 1. Residual risk is a formal Jan 1 effective date or resolution ambiguity.",
+      "opened": "2026-12-24",
+      "end_date": "2027-01-01T14:59:00+00:00",
+      "status": "open",
+      "mark": 0.7247,
+      "payout": null,
+      "pnl": null,
+      "settled": null
+    },
+    {
+      "id": 2,
+      "market_id": "KXBTCY-27JAN0100-B52500",
+      "venue": "kalshi",
+      "ref": "KXBTCY-27JAN0100-B52500",
+      "question": "Bitcoin price at the end of 2026: 50,000 to 54,999.99",
+      "url": "https://kalshi.com/markets/kxbtcy",
+      "side": "NO",
+      "entry_price": 0.7286,
+      "stake": 25.0,
+      "shares": 34.312997785521475,
+      "p_model": 0.1467,
+      "edge": 0.1247,
+      "reasoning": "news_analyst: BTC is about $47,000 on Dec 24 and needs a roughly 6.4% gain within a week to reach $50,000. At the volatility I assumed, that is roughly a 20% chance, and I shaded it down for quiet holiday trading. Overshooting $55,000 is very unlikely. | base_rate: BTC is about $47,000 with seven days left. Reaching $50,000 needs roughly a 6.4% gain, about 0.9 standard deviations. Overshooting $55,000 is very unlikely. A recent rally near $49,600 faded. | skeptic: BTC is about $47k on Dec 24, so the bucket needs a 6.4\u201317% gain in 7 days. With about 7% weekly volatility that is roughly 15%. The market's 30% looks too high, and I found no catalyst that explains it.",
+      "opened": "2026-12-24",
+      "end_date": "2027-01-01T05:00:00+00:00",
+      "status": "open",
+      "mark": 0.7286,
+      "payout": null,
+      "pnl": null,
+      "settled": null
+    },
+    {
+      "id": 3,
+      "market_id": "KXINXY-26DEC31H1600-B7500",
+      "venue": "kalshi",
+      "ref": "KXINXY-26DEC31H1600-B7500",
+      "question": "S&P close price end of 2026?: 7,400 to 7,599.99",
+      "url": "https://kalshi.com/markets/kxinxy",
+      "side": "NO",
+      "entry_price": 0.4268,
+      "stake": 25.0,
+      "shares": 58.575445173383315,
+      "p_model": 0.4533,
+      "edge": 0.1199,
+      "reasoning": "news_analyst: The S&P was ~7,400 on Dec 24 (up 0.2\u20130.4% intraday from 7,378), right at the bucket's lower edge. With four trading days left and ~1.8% volatility, a close above 7,400 is about 51% likely and above 7,600 about 8%. | base_rate: The S&P closed at 7,378.44 on Dec 23. It needs about +0.3% to reach 7,400, with five sessions left. The chance of ending at or above 7,400 is about 46%, and above 7,600 about 7%, leaving roughly 39\u201340% for the bucket. | skeptic: S&P closed 7,378 on Dec 23 and was up ~0.2-0.4% on the Dec 24 half day, so it sits right at the 7,400 floor. Four trading days remain, so it's roughly a coin flip, with under 5% tail risk above 7,600. I could not confirm the Dec 24 close.",
+      "opened": "2026-12-24",
+      "end_date": "2026-12-31T21:00:00+00:00",
+      "status": "open",
+      "mark": 0.4268,
+      "payout": null,
+      "pnl": null,
+      "settled": null
+    },
+    {
+      "id": 4,
+      "market_id": "KXRT-WER-75",
+      "venue": "kalshi",
+      "ref": "KXRT-WER-75",
+      "question": "Werwulf \u00b7 Rotten Tomatoes score: Above 75",
+      "url": "https://kalshi.com/markets/kxrt",
+      "side": "YES",
+      "entry_price": 0.6857,
+      "stake": 25.0,
+      "shares": 36.458667537785765,
+      "p_model": 0.7633,
+      "edge": 0.0776,
+      "reasoning": "news_analyst: Latest reported score is 79% on 111 reviews, trending up from 77% and well above the 75 line. With over 100 reviews counted, the score moves slowly, but late negative reviews on a divisive film could still pull it to 75 or below. | base_rate: Latest reported score was 79% on 111 reviews, a four-point cushion over the cutoff, and it had recovered from a 77% low. A divisive film with more reviews still to come could drift down. Some sources show 76%, which may be stale. | skeptic: Latest reported Tomatometer was 79% on 111 reviews (78% on 104), against a threshold needing at least 76%. Late reviews on a divisive film could pull it down 2\u20134 points, but the cushion is decent. Slightly above market's 65%.",
+      "opened": "2026-12-24",
+      "end_date": "2026-12-28T15:00:00+00:00",
+      "status": "open",
+      "mark": 0.6857,
+      "payout": null,
+      "pnl": null,
+      "settled": null
+    }
+  ],
+  "forecasts": [
+    {
+      "market_id": "KXFEDDECISION-27JAN-H25",
+      "venue": "kalshi",
+      "question": "Fed decision in Jan 2027?: Hike 25bps",
+      "date": "2026-12-24",
+      "p_model": 0.85,
+      "p_market": 0.875,
+      "end_date": "2027-01-27T18:59:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXLLM1-26DEC31-OAI",
+      "venue": "kalshi",
+      "question": "Best AI at the end of 2026? (Arena AI): ChatGPT",
+      "date": "2026-12-24",
+      "p_model": 0.8167,
+      "p_market": 0.8115,
+      "end_date": "2026-12-31T15:00:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXRT-WER-75",
+      "venue": "kalshi",
+      "question": "Werwulf \u00b7 Rotten Tomatoes score: Above 75",
+      "date": "2026-12-24",
+      "p_model": 0.7633,
+      "p_market": 0.65,
+      "end_date": "2026-12-28T15:00:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXBTCY-27JAN0100-B52500",
+      "venue": "kalshi",
+      "question": "Bitcoin price at the end of 2026: 50,000 to 54,999.99",
+      "date": "2026-12-24",
+      "p_model": 0.1467,
+      "p_market": 0.2975,
+      "end_date": "2027-01-01T05:00:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXBTCD-26DEC2517-T49499.99",
+      "venue": "kalshi",
+      "question": "BTC price on Dec 25, 2026 at 5pm EST?: $49,500 or above",
+      "date": "2026-12-24",
+      "p_model": 0.22,
+      "p_market": 0.525,
+      "end_date": "2026-12-25T22:00:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXINXY-26DEC31H1600-B7500",
+      "venue": "kalshi",
+      "question": "S&P close price end of 2026?: 7,400 to 7,599.99",
+      "date": "2026-12-24",
+      "p_model": 0.4533,
+      "p_market": 0.605,
+      "end_date": "2026-12-31T21:00:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXTRUMPADMINLEAVE-26DEC31-MWAL",
+      "venue": "kalshi",
+      "question": "Who will leave their role in the Trump administration in 2026?: Mike Waltz",
+      "date": "2026-12-24",
+      "p_model": 0.8533,
+      "p_market": 0.69,
+      "end_date": "2027-01-01T14:59:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXRT-BEE-50",
+      "venue": "kalshi",
+      "question": "The Beekeeper 2 \u00b7 Rotten Tomatoes score: Above 50",
+      "date": "2026-12-24",
+      "p_model": 0.7067,
+      "p_market": 0.74,
+      "end_date": "2027-01-18T15:00:00+00:00",
+      "outcome": null
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-24",
+      "equity": 1500.0
+    }
+  ]
+}
