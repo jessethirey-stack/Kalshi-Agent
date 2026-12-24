@@ -122,6 +122,36 @@ class KalshiTests(unittest.TestCase):
         finally:
             kalshi._plain_fetch, kalshi.time.sleep = old, osl
 
+    def test_series_mode_scans_busiest_non_sports_series(self):
+        old, osl = kalshi._fetch, kalshi.time.sleep
+        asked = []
+        def fake(url, params=None):
+            if url.endswith("/series"):
+                self.assertEqual(params.get("include_volume"), "true")
+                return {"series": [{"ticker": "KXBIG", "category": "Economics", "volume_fp": "900"},
+                                   {"ticker": "KXSMALL", "category": "Economics", "volume_fp": "5"},
+                                   {"ticker": "KXGAME", "category": "Sports", "volume_fp": "99999"},
+                                   {"ticker": "KXDEAD", "category": "Economics", "volume_fp": "0"}]}
+            if url.endswith("/markets"):
+                asked.append(params["series_ticker"])
+                self.assertEqual(params["status"], "open")
+                t = params["series_ticker"]
+                return {"markets": [mkt(ticker=f"{t}-1", event_ticker=f"{t}-A"), mkt(ticker=f"{t}-2", event_ticker=f"{t}-B")], "cursor": ""}
+            if url.endswith("/events"):
+                return {"events": []}
+        kalshi._fetch, kalshi.time.sleep = fake, lambda s: None
+        top = config.KALSHI_TOP_SERIES
+        try:
+            config.KALSHI_TOP_SERIES = 1
+            out = kalshi.fetch_candidates_kalshi()
+            self.assertEqual(asked, ["KXBIG"])           # busiest non-sports only; sports and zero-volume ignored
+            self.assertEqual(len(out), 2)
+            ss = scanner.SCAN_STATS
+            self.assertEqual((ss["mode"], ss["series_covered"], ss["series_total"]), ("series", 1, 2))
+            self.assertFalse(ss["truncated"])
+        finally:
+            kalshi._fetch, kalshi.time.sleep, config.KALSHI_TOP_SERIES = old, osl, top
+
     def test_series_of(self):
         self.assertEqual(kalshi.series_of("KXELONMARS-99"), "KXELONMARS")
         self.assertEqual(kalshi.series_of("KXA-B-C"), "KXA-B")

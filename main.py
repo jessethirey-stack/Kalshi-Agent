@@ -204,8 +204,9 @@ def check_kalshi(send_email):
         elif round(m["yes_ask"] - m["yes_bid"], 4) > config.MAX_SPREAD: why["spread too wide"] += 1
     lines += [
         "SUMMARY (full scan, as the daily run would do it)",
-        f"  Markets fetched (closing within {config.KALSHI_CLOSE_WINDOW_DAYS} days, combos excluded): {ss.get('fetched')}",
-        f"  Scan complete?                {'NO - stopped at the page limit, some markets were not seen' if ss.get('truncated') else 'yes'}",
+        f"  Markets fetched (open, combos excluded): {ss.get('fetched')}",
+        f"  Scan mode:                    {ss.get('mode')}" + (f" - the busiest {ss.get('series_covered')} of {ss.get('series_total')} non-sports series (by all-time contracts traded); {ss.get('series_errors', 0)} failed to load" if ss.get("mode") == "series" else " (fallback: time slices; sports crowd it out)"),
+        f"  Scan complete?                {'NO - some parts could not be scanned, see above' if ss.get('truncated') else 'yes, for the scope above'}",
         f"  Usable by the program:        {len(markets)}",
         f"  Skipped:                      {top(Counter(ss.get('skipped', {})), 8)}",
         f"  Passing our filters:          {len(passing)}   (one per event: shortlist would be {len(short)})",

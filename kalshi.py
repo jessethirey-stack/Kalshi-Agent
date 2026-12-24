@@ -46,11 +46,11 @@ def _price(v):
 
 def load_series():
     """ticker -> {category, fee_multiplier}. Needed to leave sports out, so a failure stops the run."""
-    rows = _fetch(f"{config.KALSHI_BASE}/series").get("series") or []
+    rows = _fetch(f"{config.KALSHI_BASE}/series", {"include_volume": "true"}).get("series") or []
     if not rows:
         raise RuntimeError("Kalshi returned no series list, so sports can't be told apart; stopping rather than guessing")
     return {s.get("ticker"): {"category": s.get("category"), "fee_multiplier": _num(s.get("fee_multiplier"), 1.0),
-                              "fee_type": s.get("fee_type")} for s in rows if s.get("ticker")}
+                              "fee_type": s.get("fee_type"), "volume": _num(s.get("volume_fp"), 0.0)} for s in rows if s.get("ticker")}
 
 
 def normalize_kalshi(raw, event=None, series=None, tracking=False):
@@ -168,41 +168,78 @@ def fetch_events_by_ticker(tickers):
     return out
 
 
-def fetch_candidates_kalshi(keep=None):
-    """`keep`, if given, collects (raw market, reason) pairs for the diagnostic report."""
-    series = load_series()
-    rows, skipped, fetched, seen, truncated = [], Counter(), 0, set(), False
+def _iter_window(state):
+    """Fallback scan: everything closing inside the look-ahead window, in time slices. Sports crowd it out."""
     for win in windows():
         cursor = ""
         for _ in range(config.KALSHI_MAX_PAGES):
             try:
-                markets, new_cursor = fetch_markets_page(cursor, win)
+                markets, cursor = fetch_markets_page(cursor, win)
             except Exception:
-                if not rows and not fetched:
-                    raise              # nothing at all: a real failure
-                truncated = True       # we have a good chunk; carry on with it and say the scan was cut short
+                state["truncated"] = True
                 cursor = ""
                 break
-            cursor = new_cursor
-            for raw in markets:
-                if raw.get("ticker") in seen:
-                    continue           # slices can overlap at their edges
-                seen.add(raw.get("ticker"))
-                fetched += 1
-                et = raw.get("event_ticker") or ""
-                stub = {"event_ticker": et, "series_ticker": series_of(et)}
-                m, why = normalize_kalshi(raw, stub, series.get(stub["series_ticker"], {}))
-                if keep is not None:
-                    keep.append((raw, why))
-                if m:
-                    rows.append((raw, stub, m))
-                else:
-                    skipped[why] += 1
+            yield from markets
             if not cursor:
                 break
             time.sleep(0.6)   # be polite to the public API (Kalshi rate-limits)
         if cursor:
-            truncated = True   # this slice still had more pages when we hit our page limit
+            state["truncated"] = True
+
+
+def _iter_series(series, state):
+    """Main scan: the busiest non-sports series (by all-time contracts traded), fetched one series at a time.
+    Sports make up over half of Kalshi, so scanning everything and filtering afterwards never finishes."""
+    ranked = sorted((t for t, s in series.items()
+                     if s.get("volume", 0) > 0 and str(s.get("category") or "").lower() not in config.EXCLUDE_CATEGORIES),
+                    key=lambda t: -series[t]["volume"])
+    state["series_total"] = len(ranked)
+    ranked = ranked[:config.KALSHI_TOP_SERIES]
+    state["series_covered"] = len(ranked)
+    errors = 0
+    for t in ranked:
+        cursor = ""
+        for _ in range(5):
+            params = {"series_ticker": t, "status": "open", "mve_filter": "exclude", "limit": 1000}
+            if cursor:
+                params["cursor"] = cursor
+            try:
+                data = _fetch(f"{config.KALSHI_BASE}/markets", params)
+            except Exception:
+                errors += 1
+                break
+            yield from data.get("markets") or []
+            cursor = data.get("cursor") or ""
+            time.sleep(0.3)
+            if not cursor:
+                break
+    state["series_errors"] = errors
+    if ranked and errors > len(ranked) / 4:
+        state["truncated"] = True   # too many series failed to load: results are patchy
+
+
+def fetch_candidates_kalshi(keep=None):
+    """`keep`, if given, collects (raw market, reason) pairs for the diagnostic report."""
+    series = load_series()
+    rows, skipped, fetched, seen = [], Counter(), 0, set()
+    state = {"truncated": False}
+    use_series = config.KALSHI_SCAN_MODE == "series" and any(s.get("volume", 0) > 0 for s in series.values())
+    state["mode"] = "series" if use_series else "window"
+    for raw in (_iter_series(series, state) if use_series else _iter_window(state)):
+        if raw.get("ticker") in seen:
+            continue
+        seen.add(raw.get("ticker"))
+        fetched += 1
+        et = raw.get("event_ticker") or ""
+        stub = {"event_ticker": et, "series_ticker": series_of(et)}
+        m, why = normalize_kalshi(raw, stub, series.get(stub["series_ticker"], {}))
+        if keep is not None:
+            keep.append((raw, why))
+        if m:
+            rows.append((raw, stub, m))
+        else:
+            skipped[why] += 1
+    truncated = state["truncated"]
     if fetched == 0:
         raise RuntimeError("Kalshi returned no markets (the API may have changed or be down)")
 
@@ -219,7 +256,8 @@ def fetch_candidates_kalshi(keep=None):
     cats = Counter(m["category"] or "unknown" for m in final)
     scanner.SCAN_STATS.clear()
     scanner.SCAN_STATS.update(fetched=fetched, usable=len(final), skipped=dict(skipped), source="kalshi",
-                              categories=dict(cats), truncated=truncated)
+                              categories=dict(cats), truncated=truncated,
+                              **{k: v for k, v in state.items() if k.startswith(("series_", "mode"))})
     return final
 
 
