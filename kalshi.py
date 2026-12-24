@@ -112,39 +112,76 @@ def normalize_kalshi(raw, event=None, series=None, tracking=False):
     }, None
 
 
-def fetch_events_page(cursor=None):
-    params = {"status": "open", "with_nested_markets": "true", "limit": 200}
+def series_of(event_ticker):
+    """Kalshi event tickers are the series ticker plus a suffix: KXELONMARS-99 -> KXELONMARS."""
+    return str(event_ticker or "").rsplit("-", 1)[0]
+
+
+def fetch_markets_page(cursor=None):
+    """One page (up to 1,000) of markets closing inside our look-ahead window, combos left out.
+    Asking Kalshi for the window directly matters: its full list is mostly markets that resolve years away."""
+    now = int(time.time())
+    params = {"limit": 1000, "mve_filter": "exclude",
+              "min_close_ts": now + int(config.MIN_DAYS_LEFT * 86400),
+              "max_close_ts": now + int(config.KALSHI_CLOSE_WINDOW_DAYS * 86400)}
     if cursor:
         params["cursor"] = cursor
-    data = _fetch(f"{config.KALSHI_BASE}/events", params)
-    return data.get("events") or [], data.get("cursor") or ""
+    data = _fetch(f"{config.KALSHI_BASE}/markets", params)
+    return data.get("markets") or [], data.get("cursor") or ""
 
 
-def fetch_candidates_kalshi():
+def fetch_events_by_ticker(tickers):
+    """event_ticker -> event (title etc.), fetched in small groups. Failure just leaves titles blank."""
+    out, tickers = {}, sorted(set(tickers))
+    for k in range(0, len(tickers), 20):
+        try:
+            data = _fetch(f"{config.KALSHI_BASE}/events", {"tickers": ",".join(tickers[k:k + 20])})
+        except Exception:
+            continue
+        for ev in data.get("events") or []:
+            out[ev.get("event_ticker")] = ev
+        time.sleep(0.1)
+    return out
+
+
+def fetch_candidates_kalshi(keep=None):
+    """`keep`, if given, collects (raw market, reason) pairs for the diagnostic report."""
     series = load_series()
-    out, skipped, cats, events_n, fetched, cursor = [], Counter(), Counter(), 0, 0, ""
+    rows, skipped, cursor, fetched = [], Counter(), "", 0
     for _ in range(config.KALSHI_MAX_PAGES):
-        events, cursor = fetch_events_page(cursor)
-        for ev in events:
-            events_n += 1
-            s = series.get(ev.get("series_ticker"), {})
-            for raw in ev.get("markets") or []:
-                fetched += 1
-                m, why = normalize_kalshi(raw, ev, s)
-                if m:
-                    out.append(m)
-                    cats[m["category"] or "unknown"] += 1
-                else:
-                    skipped[why] += 1
+        markets, cursor = fetch_markets_page(cursor)
+        for raw in markets:
+            fetched += 1
+            et = raw.get("event_ticker") or ""
+            stub = {"event_ticker": et, "series_ticker": series_of(et)}
+            m, why = normalize_kalshi(raw, stub, series.get(stub["series_ticker"], {}))
+            if keep is not None:
+                keep.append((raw, why))
+            if m:
+                rows.append((raw, stub, m))
+            else:
+                skipped[why] += 1
         if not cursor:
             break
         time.sleep(0.2)   # be polite to the public API
-    scanner.SCAN_STATS.clear()
-    scanner.SCAN_STATS.update(fetched=fetched, usable=len(out), skipped=dict(skipped), source="kalshi",
-                              events=events_n, categories=dict(cats))
     if fetched == 0:
         raise RuntimeError("Kalshi returned no markets (the API may have changed or be down)")
-    return out
+
+    # Only the markets that pass our filters need a proper event title for the researchers.
+    keepers = [r for r in rows if scanner.passes_filters(r[2])]
+    titles = fetch_events_by_ticker([r[1]["event_ticker"] for r in keepers])
+    kept_ids = {id(r) for r in keepers}
+    final = [r[2] for r in rows if id(r) not in kept_ids]
+    for raw, stub, m in keepers:
+        ev = dict(titles.get(stub["event_ticker"]) or {}, **{k: v for k, v in stub.items() if v})
+        better, _ = normalize_kalshi(raw, ev, series.get(stub["series_ticker"], {}))
+        final.append(better or m)
+
+    cats = Counter(m["category"] or "unknown" for m in final)
+    scanner.SCAN_STATS.clear()
+    scanner.SCAN_STATS.update(fetched=fetched, usable=len(final), skipped=dict(skipped), source="kalshi",
+                              categories=dict(cats))
+    return final
 
 
 def fetch_market_kalshi(ticker):

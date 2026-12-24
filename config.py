@@ -20,8 +20,8 @@ USE_BATCH = (os.environ.get("USE_BATCH") or "0") == "1"  # 1 = half-price Batch 
 BATCH_WAIT_MINUTES = _int("BATCH_WAIT_MINUTES", 25)  # then falls back to normal live calls
 USE_WEB_SEARCH = (os.environ.get("USE_WEB_SEARCH") or "1") == "1"  # 0 = cheaper, but agents can't read the news
 
-GMAIL_ADDRESS = os.environ.get("GMAIL_ADDRESS", "")
-GMAIL_APP_PASSWORD = os.environ.get("GMAIL_APP_PASSWORD", "")
+GMAIL_ADDRESS = "".join(os.environ.get("GMAIL_ADDRESS", "").split())   # strips stray spaces/line breaks
+GMAIL_APP_PASSWORD = "".join(os.environ.get("GMAIL_APP_PASSWORD", "").split())
 EMAIL_TO = os.environ.get("EMAIL_TO") or GMAIL_ADDRESS
 
 # ---- Paper-trading bankroll ----
@@ -34,7 +34,8 @@ LEDGER_PATH = os.environ.get("LEDGER_PATH", "data/ledger.json")
 MARKET_SOURCE = (os.environ.get("MARKET_SOURCE") or "us").lower()
 US_BASE = os.environ.get("US_BASE") or "https://gateway.polymarket.us"
 KALSHI_BASE = os.environ.get("KALSHI_BASE") or "https://api.elections.kalshi.com/trade-api/v2"
-KALSHI_MAX_PAGES = _int("KALSHI_MAX_PAGES", 15)    # 200 events per page
+KALSHI_MAX_PAGES = _int("KALSHI_MAX_PAGES", 20)    # 1,000 markets per page
+KALSHI_CLOSE_WINDOW_DAYS = _int("KALSHI_CLOSE_WINDOW_DAYS", 120)  # only markets closing within this many days are fetched
 # Market categories to leave out (lower-case, comma separated). Kalshi starts with sports excluded, because the
 # point of the Kalshi test is non-sports markets. Set to "none" to include everything.
 EXCLUDE_CATEGORIES = {c.strip().lower() for c in (os.environ.get("EXCLUDE_CATEGORIES") or "sports").split(",")} - {"none", ""}

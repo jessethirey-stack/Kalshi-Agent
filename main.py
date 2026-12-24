@@ -179,81 +179,63 @@ def check_us(send_email):
 
 
 def check_kalshi(send_email):
-    """Free diagnostic for the Kalshi feed: no AI, no trades, nothing saved."""
+    """Free diagnostic for the Kalshi feed: no AI, no trades, nothing saved. Runs the real scan."""
     import kalshi
     lines = [f"KALSHI DATA CHECK - {today()}",
              "(A technical health check, not a daily brief. No trades were made and nothing was saved.)", ""]
+    raws = []
     try:
-        series = kalshi.load_series()
-        events, cursor = kalshi.fetch_events_page()
+        markets = kalshi.fetch_candidates_kalshi(keep=raws)
     except Exception as ex:
         lines += ["RESULT: could not get the Kalshi market list.", f"Error: {ex!r}", "", "Please send this email to Claude."]
         return _finish_check(lines, send_email, "Kalshi")
 
-    usable, skipped, cats, raw_cats = [], Counter(), Counter(), Counter()
-    total = 0
-    for ev in events:
-        s = series.get(ev.get("series_ticker"), {})
-        raw_cats[str(s.get("category") or ev.get("category"))] += 1
-        for raw in ev.get("markets") or []:
-            total += 1
-            m, why = kalshi.normalize_kalshi(raw, ev, s)
-            if m:
-                usable.append((raw, m))
-                cats[m["category"] or "unknown"] += 1
-            else:
-                skipped[why] += 1
-    passing = [m for _, m in usable if scanner.passes_filters(m)]
-    short, eligible, _ = scanner.shortlist([m for _, m in usable], set(), {})
+    ss = scanner.SCAN_STATS
+    passing = [m for m in markets if scanner.passes_filters(m)]
+    short, eligible, _ = scanner.shortlist(markets, set(), {})
     top = lambda counter, n: ", ".join(f"{k} ({v})" for k, v in counter.most_common(n)) or "none"
+    # why markets that were usable still failed the filters
+    why = Counter()
+    for m in markets:
+        if m["closed"]: why["closed"] += 1
+        elif m["volume_24h"] is not None and m["volume_24h"] < config.MIN_VOLUME_24H: why["low 24h volume"] += 1
+        elif m["days_left"] is None or not (config.MIN_DAYS_LEFT <= m["days_left"] <= config.MAX_DAYS_LEFT): why["outside day window"] += 1
+        elif not (config.PRICE_MIN <= m["yes_price"] <= config.PRICE_MAX): why["price too extreme"] += 1
+        elif round(m["yes_ask"] - m["yes_bid"], 4) > config.MAX_SPREAD: why["spread too wide"] += 1
     lines += [
-        "SUMMARY (first page of events only)",
-        f"  Series with categories loaded: {len(series)}",
-        f"  Events: {len(events)}   Markets: {total}   More pages available: {'yes' if cursor else 'no'}",
-        f"  Usable by the program:        {len(usable)}",
-        f"  Skipped:                      {top(skipped, 8)}",
-        f"  Passing our filters:          {len(passing)}   (shortlist would be {len(short)})",
-        f"  Categories of the events:     {top(raw_cats, 10)}",
-        f"  Categories of usable markets: {top(cats, 10)}",
-        f"  Sports excluded setting:      {sorted(config.EXCLUDE_CATEGORIES) or 'none'}",
+        "SUMMARY (full scan, as the daily run would do it)",
+        f"  Markets fetched (closing within {config.KALSHI_CLOSE_WINDOW_DAYS} days, combos excluded): {ss.get('fetched')}",
+        f"  Usable by the program:        {len(markets)}",
+        f"  Skipped:                      {top(Counter(ss.get('skipped', {})), 8)}",
+        f"  Passing our filters:          {len(passing)}   (one per event: shortlist would be {len(short)})",
+        f"  Why usable markets failed:    {top(why, 6)}",
+        f"  Categories of usable markets: {top(Counter(ss.get('categories', {})), 10)}",
+        f"  Categories left out:          {sorted(config.EXCLUDE_CATEGORIES) or 'none'}",
         "",
-        "EXAMPLES THE PROGRAM CAN USE",
+        "EXAMPLES THAT WOULD MAKE THE SHORTLIST",
     ]
-    for _, m in usable[:6]:
+    for m in short[:8]:
         d = m["days_left"]
         lines.append(f"  - [{m['category']}] {m['question'][:90]}: YES {m['yes_price']:.2f} (bid {m['yes_bid']:.2f} / "
-                     f"ask {m['yes_ask']:.2f}), {'?' if d is None else round(d)} days left")
-    if not usable:
-        lines.append("  (none)")
-    lines += ["", "EXAMPLES THAT WOULD MAKE THE SHORTLIST"]
-    for m in short[:5]:
-        lines.append(f"  - {m['question'][:90]}  ({m['ref']})")
+                     f"ask {m['yes_ask']:.2f}), {'?' if d is None else round(d)} days left  ({m['ref']})")
     if not short:
         lines.append("  (none)")
     lines += ["", "FOLLOW-UP LOOKUP TEST (how a held position would be tracked)"]
-    if usable:
+    probe = (short or markets or [None])[0]
+    if probe:
         try:
-            tm = kalshi.fetch_market_kalshi(usable[0][1]["id"])
-            lines.append(f"  market {usable[0][1]['id']}: YES price {tm['yes_price']:.2f}, closed={tm['closed']}"
-                         if tm else f"  market {usable[0][1]['id']}: lookup returned nothing")
+            tm = kalshi.fetch_market_kalshi(probe["id"])
+            lines.append(f"  market {probe['id']}: YES price {tm['yes_price']:.2f}, closed={tm['closed']}"
+                         if tm else f"  market {probe['id']}: lookup returned nothing")
         except Exception as ex:
             lines.append(f"  lookup FAILED: {ex!r}")
     else:
         lines.append("  skipped (no usable market to test with)")
     lines += ["", "TECHNICAL DETAILS FOR CLAUDE (safe to ignore)"]
-    for raw, _ in usable[:2]:
-        lines.append("  usable: " + json.dumps({k: raw.get(k) for k in (
-            "ticker", "event_ticker", "status", "result", "yes_sub_title", "yes_bid_dollars", "yes_ask_dollars",
-            "last_price_dollars", "volume_24h_fp", "volume_fp", "close_time", "expected_expiration_time",
-            "market_type", "mve_collection_ticker")}, default=str))
-    shown = 0
-    for ev in events:
-        for raw in ev.get("markets") or []:
-            if shown < 2 and not kalshi.normalize_kalshi(raw, ev, series.get(ev.get("series_ticker"), {}))[0]:
-                lines.append("  skipped: " + json.dumps({k: raw.get(k) for k in (
-                    "ticker", "status", "yes_bid_dollars", "yes_ask_dollars", "market_type",
-                    "mve_collection_ticker")}, default=str))
-                shown += 1
+    keys = ("ticker", "event_ticker", "status", "yes_sub_title", "yes_bid_dollars", "yes_ask_dollars",
+            "volume_24h_fp", "volume_fp", "close_time", "expected_expiration_time", "market_type")
+    for raw, why_ in [r for r in raws if r[1] is None][:2] + [r for r in raws if r[1]][:2]:
+        lines.append(("  usable: " if why_ is None else f"  skipped ({why_}): ") + json.dumps({k: raw.get(k) for k in keys}, default=str))
     return _finish_check(lines, send_email, "Kalshi")
 
 

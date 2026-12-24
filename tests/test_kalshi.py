@@ -72,16 +72,22 @@ class KalshiTests(unittest.TestCase):
         self.assertEqual([x["id"] for x in short if x["event"] == "KXFOO"], ["KXFOO-0"])
 
     def test_fetch_candidates_and_dispatch(self):
-        old = scanner._fetch, kalshi._fetch, config.MARKET_SOURCE
-        pages = {None: ([dict(EV, markets=[mkt(), mkt(ticker="S-1", event_ticker="S")])], "c2"),
-                 "c2": ([dict(EV, series_ticker="KXSP", markets=[mkt(ticker="Y-1")])], "")}
+        old = kalshi._fetch, config.MARKET_SOURCE
+        calls = []
+        pages = {None: ([mkt(), mkt(ticker="S-1", event_ticker="KXSP-1"), mkt(ticker="KXFOO-2")], "c2"),
+                 "c2": ([mkt(ticker="KXFOO-3")], "")}
         def fake(url, params=None):
+            calls.append((url, params))
             if url.endswith("/series"):
                 return {"series": [{"ticker": "KXFOO", "category": "Economics", "fee_multiplier": 1},
                                    {"ticker": "KXSP", "category": "Sports"}]}
+            if url.endswith("/markets"):
+                self.assertEqual(params["mve_filter"], "exclude")
+                self.assertGreater(params["max_close_ts"], params["min_close_ts"])
+                ev, cur = pages[params.get("cursor")]
+                return {"markets": ev, "cursor": cur}
             if url.endswith("/events"):
-                ev, cur = pages[(params or {}).get("cursor")]
-                return {"events": ev, "cursor": cur}
+                return {"events": [dict(EV, event_ticker="KXFOO")]}
             if "/markets/" in url:
                 return {"market": mkt(status="finalized", result="yes")}
         kalshi._fetch = fake
@@ -89,13 +95,20 @@ class KalshiTests(unittest.TestCase):
         orig_sleep = kalshi.time.sleep; kalshi.time.sleep = lambda s: None
         try:
             out = scanner.fetch_candidates()
-            self.assertEqual(len(out), 2)               # the Sports series market was excluded
+            self.assertEqual(len(out), 3)               # the Sports series market was excluded
             self.assertEqual(scanner.SCAN_STATS["source"], "kalshi")
+            self.assertEqual(scanner.SCAN_STATS["fetched"], 4)
             self.assertEqual(scanner.SCAN_STATS["skipped"], {"excluded category: sports": 1})
+            # the event title was fetched for markets that passed the filters
+            self.assertTrue(all(m["question"].startswith("Will inflation be high?") for m in out))
             self.assertTrue(scanner.fetch_market("KXFOO-1", "kalshi")["closed"])
         finally:
-            kalshi._fetch, config.MARKET_SOURCE = old[1], old[2]
+            kalshi._fetch, config.MARKET_SOURCE = old
             kalshi.time.sleep = orig_sleep
+
+    def test_series_of(self):
+        self.assertEqual(kalshi.series_of("KXELONMARS-99"), "KXELONMARS")
+        self.assertEqual(kalshi.series_of("KXA-B-C"), "KXA-B")
 
 
 if __name__ == "__main__":
