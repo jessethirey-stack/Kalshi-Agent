@@ -133,13 +133,21 @@ def series_of(event_ticker):
     return str(event_ticker or "").rsplit("-", 1)[0]
 
 
-def fetch_markets_page(cursor=None):
-    """One page (up to 1,000) of markets closing inside our look-ahead window, combos left out.
+def windows():
+    """Look-ahead split into slices (in days), nearest first, so the markets we care about most are never the
+    ones squeezed out when a scan has to stop early."""
+    lo, hi = config.MIN_DAYS_LEFT, max(config.KALSHI_CLOSE_WINDOW_DAYS, config.MIN_DAYS_LEFT + 1)
+    cuts = sorted({lo, hi} | {d for d in (14, 30, 60) if lo < d < hi})
+    return list(zip(cuts[:-1], cuts[1:]))
+
+
+def fetch_markets_page(cursor=None, window=None):
+    """One page (up to 1,000) of markets closing inside a slice of our look-ahead window, combos left out.
     Asking Kalshi for the window directly matters: its full list is mostly markets that resolve years away."""
     now = int(time.time())
+    lo, hi = window or (config.MIN_DAYS_LEFT, config.KALSHI_CLOSE_WINDOW_DAYS)
     params = {"limit": 1000, "mve_filter": "exclude",
-              "min_close_ts": now + int(config.MIN_DAYS_LEFT * 86400),
-              "max_close_ts": now + int(config.KALSHI_CLOSE_WINDOW_DAYS * 86400)}
+              "min_close_ts": now + int(lo * 86400), "max_close_ts": now + int(hi * 86400)}
     if cursor:
         params["cursor"] = cursor
     data = _fetch(f"{config.KALSHI_BASE}/markets", params)
@@ -163,30 +171,38 @@ def fetch_events_by_ticker(tickers):
 def fetch_candidates_kalshi(keep=None):
     """`keep`, if given, collects (raw market, reason) pairs for the diagnostic report."""
     series = load_series()
-    rows, skipped, cursor, fetched = [], Counter(), "", 0
-    for _ in range(config.KALSHI_MAX_PAGES):
-        try:
-            markets, new_cursor = fetch_markets_page(cursor)
-        except Exception:
-            if not rows and not fetched:
-                raise              # nothing at all: a real failure
-            break                  # we have a good chunk; carry on with it and say the scan was cut short
-        cursor = new_cursor
-        for raw in markets:
-            fetched += 1
-            et = raw.get("event_ticker") or ""
-            stub = {"event_ticker": et, "series_ticker": series_of(et)}
-            m, why = normalize_kalshi(raw, stub, series.get(stub["series_ticker"], {}))
-            if keep is not None:
-                keep.append((raw, why))
-            if m:
-                rows.append((raw, stub, m))
-            else:
-                skipped[why] += 1
-        if not cursor:
-            break
-        time.sleep(0.6)   # be polite to the public API (Kalshi rate-limits)
-    truncated = bool(cursor)   # still more pages when we hit our page limit
+    rows, skipped, fetched, seen, truncated = [], Counter(), 0, set(), False
+    for win in windows():
+        cursor = ""
+        for _ in range(config.KALSHI_MAX_PAGES):
+            try:
+                markets, new_cursor = fetch_markets_page(cursor, win)
+            except Exception:
+                if not rows and not fetched:
+                    raise              # nothing at all: a real failure
+                truncated = True       # we have a good chunk; carry on with it and say the scan was cut short
+                cursor = ""
+                break
+            cursor = new_cursor
+            for raw in markets:
+                if raw.get("ticker") in seen:
+                    continue           # slices can overlap at their edges
+                seen.add(raw.get("ticker"))
+                fetched += 1
+                et = raw.get("event_ticker") or ""
+                stub = {"event_ticker": et, "series_ticker": series_of(et)}
+                m, why = normalize_kalshi(raw, stub, series.get(stub["series_ticker"], {}))
+                if keep is not None:
+                    keep.append((raw, why))
+                if m:
+                    rows.append((raw, stub, m))
+                else:
+                    skipped[why] += 1
+            if not cursor:
+                break
+            time.sleep(0.6)   # be polite to the public API (Kalshi rate-limits)
+        if cursor:
+            truncated = True   # this slice still had more pages when we hit our page limit
     if fetched == 0:
         raise RuntimeError("Kalshi returned no markets (the API may have changed or be down)")
 

@@ -34,7 +34,7 @@ LEDGER_PATH = os.environ.get("LEDGER_PATH", "data/ledger.json")
 MARKET_SOURCE = (os.environ.get("MARKET_SOURCE") or "us").lower()
 US_BASE = os.environ.get("US_BASE") or "https://gateway.polymarket.us"
 KALSHI_BASE = os.environ.get("KALSHI_BASE") or "https://api.elections.kalshi.com/trade-api/v2"
-KALSHI_MAX_PAGES = _int("KALSHI_MAX_PAGES", 60)    # 1,000 markets per page
+KALSHI_MAX_PAGES = _int("KALSHI_MAX_PAGES", 30)    # pages per time slice, 1,000 markets per page
 KALSHI_CLOSE_WINDOW_DAYS = _int("KALSHI_CLOSE_WINDOW_DAYS", 120)  # only markets closing within this many days are fetched
 # Market categories to leave out (lower-case, comma separated). Kalshi starts with sports excluded, because the
 # point of the Kalshi test is non-sports markets. Set to "none" to include everything.
