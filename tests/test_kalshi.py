@@ -106,6 +106,22 @@ class KalshiTests(unittest.TestCase):
             kalshi._fetch, config.MARKET_SOURCE = old
             kalshi.time.sleep = orig_sleep
 
+    def test_retries_on_429(self):
+        import urllib.error
+        n = {"c": 0}
+        def flaky(url, params=None):
+            n["c"] += 1
+            if n["c"] < 3:
+                raise urllib.error.HTTPError(url, 429, "Too Many Requests", {}, None)
+            return {"ok": 1}
+        old, osl = kalshi._plain_fetch, kalshi.time.sleep
+        kalshi._plain_fetch, kalshi.time.sleep = flaky, lambda s: None
+        try:
+            self.assertEqual(kalshi._fetch("http://x"), {"ok": 1})
+            self.assertEqual(n["c"], 3)
+        finally:
+            kalshi._plain_fetch, kalshi.time.sleep = old, osl
+
     def test_series_of(self):
         self.assertEqual(kalshi.series_of("KXELONMARS-99"), "KXELONMARS")
         self.assertEqual(kalshi.series_of("KXA-B-C"), "KXA-B")

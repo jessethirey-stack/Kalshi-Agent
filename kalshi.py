@@ -16,9 +16,26 @@ from datetime import datetime, timezone
 
 import config
 import scanner
-from scanner import _fetch, _num, parse_date
+import urllib.error
+from scanner import _fetch as _plain_fetch, _num, parse_date
 
 BASE_FEE = 0.07   # Kalshi's published taker fee: 0.07 x contracts x price x (1 - price), times the series multiplier
+
+
+def _fetch(url, params=None, tries=6):
+    """Like scanner._fetch, but waits and retries when Kalshi says "too many requests" (429) or has a hiccup."""
+    for n in range(tries):
+        try:
+            return _plain_fetch(url, params)
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 500, 502, 503, 504) or n == tries - 1:
+                raise
+            wait = e.headers.get("Retry-After") if e.headers else None
+            time.sleep(min(float(wait), 60) if wait and str(wait).replace(".", "").isdigit() else min(2 ** n * 2, 60))
+        except urllib.error.URLError:
+            if n == tries - 1:
+                raise
+            time.sleep(2 ** n)
 
 
 def _price(v):
@@ -28,11 +45,10 @@ def _price(v):
 
 
 def load_series():
-    """ticker -> {category, fee_multiplier}. Failure is not fatal: we fall back to the event's own category."""
-    try:
-        rows = _fetch(f"{config.KALSHI_BASE}/series").get("series") or []
-    except Exception:
-        return {}
+    """ticker -> {category, fee_multiplier}. Needed to leave sports out, so a failure stops the run."""
+    rows = _fetch(f"{config.KALSHI_BASE}/series").get("series") or []
+    if not rows:
+        raise RuntimeError("Kalshi returned no series list, so sports can't be told apart; stopping rather than guessing")
     return {s.get("ticker"): {"category": s.get("category"), "fee_multiplier": _num(s.get("fee_multiplier"), 1.0),
                               "fee_type": s.get("fee_type")} for s in rows if s.get("ticker")}
 
@@ -149,7 +165,13 @@ def fetch_candidates_kalshi(keep=None):
     series = load_series()
     rows, skipped, cursor, fetched = [], Counter(), "", 0
     for _ in range(config.KALSHI_MAX_PAGES):
-        markets, cursor = fetch_markets_page(cursor)
+        try:
+            markets, new_cursor = fetch_markets_page(cursor)
+        except Exception:
+            if not rows and not fetched:
+                raise              # nothing at all: a real failure
+            break                  # we have a good chunk; carry on with it and say the scan was cut short
+        cursor = new_cursor
         for raw in markets:
             fetched += 1
             et = raw.get("event_ticker") or ""
@@ -163,7 +185,7 @@ def fetch_candidates_kalshi(keep=None):
                 skipped[why] += 1
         if not cursor:
             break
-        time.sleep(0.2)   # be polite to the public API
+        time.sleep(0.6)   # be polite to the public API (Kalshi rate-limits)
     truncated = bool(cursor)   # still more pages when we hit our page limit
     if fetched == 0:
         raise RuntimeError("Kalshi returned no markets (the API may have changed or be down)")
