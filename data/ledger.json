@@ -19,7 +19,7 @@
       "opened": "2026-12-24",
       "end_date": "2027-01-01T14:59:00+00:00",
       "status": "open",
-      "mark": 0.7247,
+      "mark": 0.655,
       "payout": null,
       "pnl": null,
       "settled": null
@@ -41,7 +41,7 @@
       "opened": "2026-12-24",
       "end_date": "2027-01-01T05:00:00+00:00",
       "status": "open",
-      "mark": 0.7286,
+      "mark": 0.6135,
       "payout": null,
       "pnl": null,
       "settled": null
@@ -63,7 +63,7 @@
       "opened": "2026-12-24",
       "end_date": "2026-12-31T21:00:00+00:00",
       "status": "open",
-      "mark": 0.4268,
+      "mark": 0.58,
       "payout": null,
       "pnl": null,
       "settled": null
@@ -85,7 +85,7 @@
       "opened": "2026-12-24",
       "end_date": "2026-12-28T15:00:00+00:00",
       "status": "open",
-      "mark": 0.6857,
+      "mark": 0.995,
       "payout": null,
       "pnl": null,
       "settled": null
@@ -171,12 +171,96 @@
       "p_market": 0.74,
       "end_date": "2027-01-18T15:00:00+00:00",
       "outcome": null
+    },
+    {
+      "market_id": "KXLLM1-26DEC31-OAI",
+      "venue": "kalshi",
+      "question": "Best AI at the end of 2026? (Arena AI): ChatGPT",
+      "date": "2026-12-25",
+      "p_model": 0.8433,
+      "p_market": 0.928,
+      "end_date": "2026-12-31T15:00:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXBTCY-27JAN0100-B47500",
+      "venue": "kalshi",
+      "question": "Bitcoin price at the end of 2026: 45,000 to 49,999.99",
+      "date": "2026-12-25",
+      "p_model": 0.42,
+      "p_market": 0.383,
+      "end_date": "2027-01-01T05:00:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXRT-WER-77",
+      "venue": "kalshi",
+      "question": "Werwulf \u00b7 Rotten Tomatoes score: Above 77",
+      "date": "2026-12-25",
+      "p_model": 0.6133,
+      "p_market": 0.92,
+      "end_date": "2026-12-28T15:00:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXAAAGASW-26DEC28-3.3400",
+      "venue": "kalshi",
+      "question": "US gas prices this week: Above 3.3400",
+      "date": "2026-12-25",
+      "p_model": 0.61,
+      "p_market": 0.745,
+      "end_date": "2026-12-28T04:59:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXDSENATESEATSH-27-E56",
+      "venue": "kalshi",
+      "question": "How many Senate seats will Democrats hold after the Midterms? (Higher strikes): 56",
+      "date": "2026-12-25",
+      "p_model": 0.89,
+      "p_market": 0.944,
+      "end_date": "2027-02-01T15:00:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXHORMUZWEEKLY-26DEC27-T12",
+      "venue": "kalshi",
+      "question": "Traffic through the Strait of Hormuz? (12/21 - 12/27): Above 12",
+      "date": "2026-12-25",
+      "p_model": 0.8833,
+      "p_market": 0.94,
+      "end_date": "2026-12-29T15:00:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXROLEINPRODUCTIONDOOMSDAY-TEY",
+      "venue": "kalshi",
+      "question": "Avengers: Doomsday Cast: Teyonah Parris as Monica Rambeau?",
+      "date": "2026-12-25",
+      "p_model": 0.25,
+      "p_market": 0.275,
+      "end_date": "2027-01-02T04:59:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXNETFLIXRANKSHOW-26DEC28-RAI",
+      "venue": "kalshi",
+      "question": "Top US Netflix Show this week?: Raising The Cannons: Season 1",
+      "date": "2026-12-25",
+      "p_model": 0.83,
+      "p_market": 0.87,
+      "end_date": "2026-12-29T04:59:00+00:00",
+      "outcome": null
     }
   ],
   "history": [
     {
       "date": "2026-12-24",
       "equity": 1500.0
+    },
+    {
+      "date": "2026-12-25",
+      "equity": 1513.9
     }
   ]
 }
