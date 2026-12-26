@@ -19,7 +19,7 @@
       "opened": "2026-12-24",
       "end_date": "2027-01-01T14:59:00+00:00",
       "status": "open",
-      "mark": 0.655,
+      "mark": 0.685,
       "payout": null,
       "pnl": null,
       "settled": null
@@ -41,7 +41,7 @@
       "opened": "2026-12-24",
       "end_date": "2027-01-01T05:00:00+00:00",
       "status": "open",
-      "mark": 0.6135,
+      "mark": 0.6445,
       "payout": null,
       "pnl": null,
       "settled": null
@@ -63,7 +63,7 @@
       "opened": "2026-12-24",
       "end_date": "2026-12-31T21:00:00+00:00",
       "status": "open",
-      "mark": 0.58,
+      "mark": 0.43,
       "payout": null,
       "pnl": null,
       "settled": null
@@ -140,7 +140,7 @@
       "p_model": 0.22,
       "p_market": 0.525,
       "end_date": "2026-12-25T22:00:00+00:00",
-      "outcome": null
+      "outcome": 1
     },
     {
       "market_id": "KXINXY-26DEC31H1600-B7500",
@@ -251,6 +251,86 @@
       "p_market": 0.87,
       "end_date": "2026-12-29T04:59:00+00:00",
       "outcome": null
+    },
+    {
+      "market_id": "KXAAAGASW-26DEC28-3.3300",
+      "venue": "kalshi",
+      "question": "US gas prices this week: Above 3.3300",
+      "date": "2026-12-26",
+      "p_model": 0.92,
+      "p_market": 0.865,
+      "end_date": "2026-12-28T04:59:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXRT-REMA-40",
+      "venue": "kalshi",
+      "question": "Remain \u00b7 Rotten Tomatoes score: Above 40",
+      "date": "2026-12-26",
+      "p_model": 0.8667,
+      "p_market": 0.91,
+      "end_date": "2027-02-08T15:00:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXRT-WER-80",
+      "venue": "kalshi",
+      "question": "Werwulf \u00b7 Rotten Tomatoes score: Above 80",
+      "date": "2026-12-26",
+      "p_model": 0.55,
+      "p_market": 0.605,
+      "end_date": "2026-12-28T15:00:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXLEADERSOUT-27JAN01-MDIACPC",
+      "venue": "kalshi",
+      "question": "Which leaders will leave office in 2026?: Miguel D\u00edaz-Canel",
+      "date": "2026-12-26",
+      "p_model": 0.0367,
+      "p_market": 0.0675,
+      "end_date": "2027-01-01T15:00:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXBTCY-27JAN0100-B42500",
+      "venue": "kalshi",
+      "question": "Bitcoin price at the end of 2026: 40,000 to 44,999.99",
+      "date": "2026-12-26",
+      "p_model": 0.0733,
+      "p_market": 0.0915,
+      "end_date": "2027-01-01T05:00:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXOSCARNOMPIC-27-YOU",
+      "venue": "kalshi",
+      "question": "Oscar nominees: Best Picture: You Can See Everything",
+      "date": "2026-12-26",
+      "p_model": 0.9367,
+      "p_market": 0.945,
+      "end_date": "2027-01-21T15:00:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXLLM1-26DEC31-GOOG",
+      "venue": "kalshi",
+      "question": "Best AI at the end of 2026? (Arena AI): Gemini",
+      "date": "2026-12-26",
+      "p_model": 0.07,
+      "p_market": 0.073,
+      "end_date": "2026-12-31T15:00:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXGTA6UNITS-01JAN27-T33000000",
+      "venue": "kalshi",
+      "question": "GTA VI \u00b7 Reported units sold before 2027: At least 33 million",
+      "date": "2026-12-26",
+      "p_model": 0.0633,
+      "p_market": 0.055,
+      "end_date": "2027-01-01T05:00:00+00:00",
+      "outcome": null
     }
   ],
   "history": [
@@ -261,6 +341,10 @@
     {
       "date": "2026-12-25",
       "equity": 1513.9
+    },
+    {
+      "date": "2026-12-26",
+      "equity": 1507.21
     }
   ]
 }
