@@ -1,6 +1,6 @@
 {
   "starting_bankroll": 1500.0,
-  "cash": 1375.0,
+  "cash": 1411.46,
   "positions": [
     {
       "id": 1,
@@ -19,7 +19,7 @@
       "opened": "2026-12-24",
       "end_date": "2027-01-01T14:59:00+00:00",
       "status": "open",
-      "mark": 0.67,
+      "mark": 0.39,
       "payout": null,
       "pnl": null,
       "settled": null
@@ -41,7 +41,7 @@
       "opened": "2026-12-24",
       "end_date": "2027-01-01T05:00:00+00:00",
       "status": "open",
-      "mark": 0.598,
+      "mark": 0.7165,
       "payout": null,
       "pnl": null,
       "settled": null
@@ -63,7 +63,7 @@
       "opened": "2026-12-24",
       "end_date": "2026-12-31T21:00:00+00:00",
       "status": "open",
-      "mark": 0.545,
+      "mark": 0.445,
       "payout": null,
       "pnl": null,
       "settled": null
@@ -84,11 +84,11 @@
       "reasoning": "news_analyst: Latest reported score is 79% on 111 reviews, trending up from 77% and well above the 75 line. With over 100 reviews counted, the score moves slowly, but late negative reviews on a divisive film could still pull it to 75 or below. | base_rate: Latest reported score was 79% on 111 reviews, a four-point cushion over the cutoff, and it had recovered from a 77% low. A divisive film with more reviews still to come could drift down. Some sources show 76%, which may be stale. | skeptic: Latest reported Tomatometer was 79% on 111 reviews (78% on 104), against a threshold needing at least 76%. Late reviews on a divisive film could pull it down 2\u20134 points, but the cushion is decent. Slightly above market's 65%.",
       "opened": "2026-12-24",
       "end_date": "2026-12-28T15:00:00+00:00",
-      "status": "open",
-      "mark": 0.995,
-      "payout": null,
-      "pnl": null,
-      "settled": null
+      "status": "settled",
+      "mark": 1.0,
+      "payout": 36.46,
+      "pnl": 11.46,
+      "settled": "2026-12-28"
     },
     {
       "id": 5,
@@ -107,7 +107,7 @@
       "opened": "2026-12-27",
       "end_date": "2026-12-29T15:00:00+00:00",
       "status": "open",
-      "mark": 0.6563,
+      "mark": 0.485,
       "payout": null,
       "pnl": null,
       "settled": null
@@ -142,7 +142,7 @@
       "p_model": 0.7633,
       "p_market": 0.65,
       "end_date": "2026-12-28T15:00:00+00:00",
-      "outcome": null
+      "outcome": 1
     },
     {
       "market_id": "KXBTCY-27JAN0100-B52500",
@@ -222,7 +222,7 @@
       "p_model": 0.6133,
       "p_market": 0.92,
       "end_date": "2026-12-28T15:00:00+00:00",
-      "outcome": null
+      "outcome": 1
     },
     {
       "market_id": "KXAAAGASW-26DEC28-3.3400",
@@ -232,7 +232,7 @@
       "p_model": 0.61,
       "p_market": 0.745,
       "end_date": "2026-12-28T04:59:00+00:00",
-      "outcome": null
+      "outcome": 0
     },
     {
       "market_id": "KXDSENATESEATSH-27-E56",
@@ -282,7 +282,7 @@
       "p_model": 0.92,
       "p_market": 0.865,
       "end_date": "2026-12-28T04:59:00+00:00",
-      "outcome": null
+      "outcome": 1
     },
     {
       "market_id": "KXRT-REMA-40",
@@ -302,7 +302,7 @@
       "p_model": 0.55,
       "p_market": 0.605,
       "end_date": "2026-12-28T15:00:00+00:00",
-      "outcome": null
+      "outcome": 0
     },
     {
       "market_id": "KXLEADERSOUT-27JAN01-MDIACPC",
@@ -433,6 +433,86 @@
       "p_market": 0.585,
       "end_date": "2027-02-08T15:00:00+00:00",
       "outcome": null
+    },
+    {
+      "market_id": "KXLLM1-26DEC31-OAI",
+      "venue": "kalshi",
+      "question": "Best AI at the end of 2026? (Arena AI): ChatGPT",
+      "date": "2026-12-28",
+      "p_model": 0.8433,
+      "p_market": 0.8775,
+      "end_date": "2026-12-31T15:00:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXBTCY-27JAN0100-B47500",
+      "venue": "kalshi",
+      "question": "Bitcoin price at the end of 2026: 45,000 to 49,999.99",
+      "date": "2026-12-28",
+      "p_model": 0.65,
+      "p_market": 0.557,
+      "end_date": "2027-01-01T05:00:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXRT-REMA-35",
+      "venue": "kalshi",
+      "question": "Remain \u00b7 Rotten Tomatoes score: Above 35",
+      "date": "2026-12-28",
+      "p_model": 0.9033,
+      "p_market": 0.935,
+      "end_date": "2027-02-08T15:00:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXAAAGASM-26DEC31-3.30",
+      "venue": "kalshi",
+      "question": "Gas prices in the US in Dec 2026?: Above 3.30",
+      "date": "2026-12-28",
+      "p_model": 0.9,
+      "p_market": 0.945,
+      "end_date": "2026-12-31T04:59:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXRT-CHI-60",
+      "venue": "kalshi",
+      "question": "Children of Blood and Bone \u00b7 Rotten Tomatoes score: Above 60",
+      "date": "2026-12-28",
+      "p_model": 0.53,
+      "p_market": 0.46,
+      "end_date": "2027-01-18T15:00:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXRT-ICEA-15",
+      "venue": "kalshi",
+      "question": "Ice Age: Boiling Point \u00b7 Rotten Tomatoes score: Above 15",
+      "date": "2026-12-28",
+      "p_model": 0.81,
+      "p_market": 0.79,
+      "end_date": "2027-02-08T15:00:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXCPI-26DEC-T-0.1",
+      "venue": "kalshi",
+      "question": "CPI in December: Above -0.1%",
+      "date": "2026-12-28",
+      "p_model": 0.53,
+      "p_market": 0.435,
+      "end_date": "2027-01-13T13:29:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXBTCD-27JAN0117-T46499.99",
+      "venue": "kalshi",
+      "question": "BTC price on Jan 1, 2027 at 5pm EST?: $46,500 or above",
+      "date": "2026-12-28",
+      "p_model": 0.75,
+      "p_market": 0.745,
+      "end_date": "2027-01-01T22:00:00+00:00",
+      "outcome": null
     }
   ],
   "history": [
@@ -451,6 +531,10 @@
     {
       "date": "2026-12-27",
       "equity": 1511.83
+    },
+    {
+      "date": "2026-12-28",
+      "equity": 1494.04
     }
   ]
 }
