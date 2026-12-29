@@ -1,6 +1,6 @@
 {
   "starting_bankroll": 1500.0,
-  "cash": 1411.46,
+  "cash": 1386.46,
   "positions": [
     {
       "id": 1,
@@ -19,7 +19,7 @@
       "opened": "2026-12-24",
       "end_date": "2027-01-01T14:59:00+00:00",
       "status": "open",
-      "mark": 0.39,
+      "mark": 0.44,
       "payout": null,
       "pnl": null,
       "settled": null
@@ -41,7 +41,7 @@
       "opened": "2026-12-24",
       "end_date": "2027-01-01T05:00:00+00:00",
       "status": "open",
-      "mark": 0.7165,
+      "mark": 0.8115,
       "payout": null,
       "pnl": null,
       "settled": null
@@ -63,7 +63,7 @@
       "opened": "2026-12-24",
       "end_date": "2026-12-31T21:00:00+00:00",
       "status": "open",
-      "mark": 0.445,
+      "mark": 0.43,
       "payout": null,
       "pnl": null,
       "settled": null
@@ -106,8 +106,30 @@
       "reasoning": "news_analyst: PortWatch weekly totals were about 19, 26 and 26 over the last three weeks (3.2\u20133.7 a day), against a 17-per-week threshold. Other AIS trackers show steady or higher traffic around Dec 25. Ongoing attacks and the volatility of low counts leave real downside risk. | base_rate: PortWatch ran about 3.7/day (about 26/week) in the weeks to Dec 13 and Dec 20, with December averaging 3.2/day. Other AIS trackers showed similar or slightly higher counts for Dec 21-25. Above 17 needs about 2.4/day. Escalation, tanker strikes or data quirks could push the weekly total down.",
       "opened": "2026-12-27",
       "end_date": "2026-12-29T15:00:00+00:00",
+      "status": "settled",
+      "mark": 0.0,
+      "payout": 0.0,
+      "pnl": -25.0,
+      "settled": "2026-12-29"
+    },
+    {
+      "id": 6,
+      "market_id": "KXAAAGASM-26DEC31-3.33",
+      "venue": "kalshi",
+      "ref": "KXAAAGASM-26DEC31-3.33",
+      "question": "Gas prices in the US in Dec 2026?: Above 3.33",
+      "url": "https://kalshi.com/markets/kxaaagasm",
+      "side": "NO",
+      "entry_price": 0.1374,
+      "stake": 25.0,
+      "shares": 181.96110399441014,
+      "p_model": 0.0733,
+      "edge": 0.7893,
+      "reasoning": "news_analyst: AAA national average was $3.329 on Dec 29, already below $3.33 and falling about 0.6 cents a day for four straight days. It would need to reverse and rise above $3.33 by Dec 31, which is unlikely. | base_rate: AAA national average was $3.329 on Dec 29, already below $3.33 and falling about 0.6 cents a day. Extending the trend gives roughly $3.315 on Dec 31. A rise above $3.33 within two days would need an unusual reversal. | skeptic: AAA national average was $3.329 on Dec 29, already below the 3.33 threshold, and falling about 0.6 cents a day. Crude is soft (WTI near $80). A rebound above 3.33 by Dec 31 is unlikely. The 91% market price looks stale.",
+      "opened": "2026-12-29",
+      "end_date": "2026-12-31T04:59:00+00:00",
       "status": "open",
-      "mark": 0.485,
+      "mark": 0.1374,
       "payout": null,
       "pnl": null,
       "settled": null
@@ -252,7 +274,7 @@
       "p_model": 0.8833,
       "p_market": 0.94,
       "end_date": "2026-12-29T15:00:00+00:00",
-      "outcome": null
+      "outcome": 1
     },
     {
       "market_id": "KXROLEINPRODUCTIONDOOMSDAY-TEY",
@@ -372,7 +394,7 @@
       "p_model": 0.795,
       "p_market": 0.62,
       "end_date": "2026-12-29T15:00:00+00:00",
-      "outcome": null
+      "outcome": 0
     },
     {
       "market_id": "KXBTCY-27JAN0100-B57500",
@@ -513,6 +535,76 @@
       "p_market": 0.745,
       "end_date": "2027-01-01T22:00:00+00:00",
       "outcome": null
+    },
+    {
+      "market_id": "KXLLM1-26DEC31-OAI",
+      "venue": "kalshi",
+      "question": "Best AI at the end of 2026? (Arena AI): ChatGPT",
+      "date": "2026-12-29",
+      "p_model": 0.8867,
+      "p_market": 0.8625,
+      "end_date": "2026-12-31T15:00:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXBTCY-27JAN0100-B47500",
+      "venue": "kalshi",
+      "question": "Bitcoin price at the end of 2026: 45,000 to 49,999.99",
+      "date": "2026-12-29",
+      "p_model": 0.6933,
+      "p_market": 0.682,
+      "end_date": "2027-01-01T05:00:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXAAAGASM-26DEC31-3.33",
+      "venue": "kalshi",
+      "question": "Gas prices in the US in Dec 2026?: Above 3.33",
+      "date": "2026-12-29",
+      "p_model": 0.0733,
+      "p_market": 0.91,
+      "end_date": "2026-12-31T04:59:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXROLEINPRODUCTIONDOOMSDAY-TEY",
+      "venue": "kalshi",
+      "question": "Avengers: Doomsday Cast: Teyonah Parris as Monica Rambeau?",
+      "date": "2026-12-29",
+      "p_model": 0.65,
+      "p_market": 0.195,
+      "end_date": "2027-01-02T04:59:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXAAAGASW-27JAN04-3.3200",
+      "venue": "kalshi",
+      "question": "US gas prices this week: Above 3.3200",
+      "date": "2026-12-29",
+      "p_model": 0.37,
+      "p_market": 0.71,
+      "end_date": "2027-01-04T04:59:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXRT-REMA-60",
+      "venue": "kalshi",
+      "question": "Remain \u00b7 Rotten Tomatoes score: Above 60",
+      "date": "2026-12-29",
+      "p_model": 0.5667,
+      "p_market": 0.685,
+      "end_date": "2027-02-08T15:00:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXINXY-26DEC31H1600-B7300",
+      "venue": "kalshi",
+      "question": "S&P close price end of 2026?: 7,200 to 7,399.99",
+      "date": "2026-12-29",
+      "p_model": 0.4267,
+      "p_market": 0.365,
+      "end_date": "2026-12-31T21:00:00+00:00",
+      "outcome": null
     }
   ],
   "history": [
@@ -535,6 +627,10 @@
     {
       "date": "2026-12-28",
       "equity": 1494.04
+    },
+    {
+      "date": "2026-12-29",
+      "equity": 1479.67
     }
   ]
 }
