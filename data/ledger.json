@@ -1,6 +1,6 @@
 {
   "starting_bankroll": 1500.0,
-  "cash": 1386.46,
+  "cash": 1361.46,
   "positions": [
     {
       "id": 1,
@@ -19,7 +19,7 @@
       "opened": "2026-12-24",
       "end_date": "2027-01-01T14:59:00+00:00",
       "status": "open",
-      "mark": 0.44,
+      "mark": 0.305,
       "payout": null,
       "pnl": null,
       "settled": null
@@ -41,7 +41,7 @@
       "opened": "2026-12-24",
       "end_date": "2027-01-01T05:00:00+00:00",
       "status": "open",
-      "mark": 0.8115,
+      "mark": 0.8035,
       "payout": null,
       "pnl": null,
       "settled": null
@@ -63,7 +63,7 @@
       "opened": "2026-12-24",
       "end_date": "2026-12-31T21:00:00+00:00",
       "status": "open",
-      "mark": 0.43,
+      "mark": 0.685,
       "payout": null,
       "pnl": null,
       "settled": null
@@ -129,7 +129,29 @@
       "opened": "2026-12-29",
       "end_date": "2026-12-31T04:59:00+00:00",
       "status": "open",
-      "mark": 0.1374,
+      "mark": 0.01,
+      "payout": null,
+      "pnl": null,
+      "settled": null
+    },
+    {
+      "id": 7,
+      "market_id": "KXAAAGASW-27JAN04-3.3400",
+      "venue": "kalshi",
+      "ref": "KXAAAGASW-27JAN04-3.3400",
+      "question": "US gas prices this week: Above 3.3400",
+      "url": "https://kalshi.com/markets/kxaaagasw",
+      "side": "NO",
+      "entry_price": 0.5475,
+      "stake": 25.0,
+      "shares": 45.66443580676271,
+      "p_model": 0.15,
+      "edge": 0.3025,
+      "reasoning": "news_analyst: AAA average was $3.329 on 12/29 and falling about 0.6 cents a day. Crude fell to about $87 on 12/30. A rise above $3.340 by Jan 4 would take a reversal. Geopolitical risk from Hormuz attacks is the main upside tail. | base_rate: AAA national average was $3.329 on Dec 29, falling about 0.5\u20131 cent per day. It needs to rise over 1 cent to exceed $3.34 by Jan 4. Crude fell on Dec 30 and winter demand is seasonally weak. Hormuz-driven spike risk is the main upside. | skeptic: AAA was $3.329 on Dec 29, below the threshold and falling about 0.5c/day, in line with the winter seasonal pattern. A rise of more than 1c by Jan 4 needs a reversal. Crude is volatile on Hormuz attacks but roughly flat, so upside risk is real but not the base case.",
+      "opened": "2026-12-30",
+      "end_date": "2027-01-04T04:59:00+00:00",
+      "status": "open",
+      "mark": 0.5475,
       "payout": null,
       "pnl": null,
       "settled": null
@@ -294,7 +316,7 @@
       "p_model": 0.83,
       "p_market": 0.87,
       "end_date": "2026-12-29T04:59:00+00:00",
-      "outcome": null
+      "outcome": 1
     },
     {
       "market_id": "KXAAAGASW-26DEC28-3.3300",
@@ -605,6 +627,86 @@
       "p_market": 0.365,
       "end_date": "2026-12-31T21:00:00+00:00",
       "outcome": null
+    },
+    {
+      "market_id": "KXBTCY-27JAN0100-B47500",
+      "venue": "kalshi",
+      "question": "Bitcoin price at the end of 2026: 45,000 to 49,999.99",
+      "date": "2026-12-30",
+      "p_model": 0.78,
+      "p_market": 0.7495,
+      "end_date": "2027-01-01T05:00:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXINXY-26DEC31H1600-B7300",
+      "venue": "kalshi",
+      "question": "S&P close price end of 2026?: 7,200 to 7,399.99",
+      "date": "2026-12-30",
+      "p_model": 0.6833,
+      "p_market": 0.625,
+      "end_date": "2026-12-31T21:00:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXBTCD-27JAN0117-T46499.99",
+      "venue": "kalshi",
+      "question": "BTC price on Jan 1, 2027 at 5pm EST?: $46,500 or above",
+      "date": "2026-12-30",
+      "p_model": 0.85,
+      "p_market": 0.875,
+      "end_date": "2027-01-01T22:00:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXROLEINPRODUCTIONDOOMSDAY-TEY",
+      "venue": "kalshi",
+      "question": "Avengers: Doomsday Cast: Teyonah Parris as Monica Rambeau?",
+      "date": "2026-12-30",
+      "p_model": 0.1333,
+      "p_market": 0.17,
+      "end_date": "2027-01-02T04:59:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXHORMUZWEEKLY-27JAN03-T13",
+      "venue": "kalshi",
+      "question": "Traffic through the Strait of Hormuz? (12/28 - 1/3): Above 13",
+      "date": "2026-12-30",
+      "p_model": 0.7867,
+      "p_market": 0.73,
+      "end_date": "2027-01-05T15:00:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXRT-ART-85",
+      "venue": "kalshi",
+      "question": "Artificial \u00b7 Rotten Tomatoes score: Above 85",
+      "date": "2026-12-30",
+      "p_model": 0.8567,
+      "p_market": 0.915,
+      "end_date": "2027-01-11T15:00:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXAAAGASW-27JAN04-3.3400",
+      "venue": "kalshi",
+      "question": "US gas prices this week: Above 3.3400",
+      "date": "2026-12-30",
+      "p_model": 0.15,
+      "p_market": 0.485,
+      "end_date": "2027-01-04T04:59:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXRT-REMA-55",
+      "venue": "kalshi",
+      "question": "Remain \u00b7 Rotten Tomatoes score: Above 55",
+      "date": "2026-12-30",
+      "p_model": 0.6467,
+      "p_market": 0.73,
+      "end_date": "2027-02-08T15:00:00+00:00",
+      "outcome": null
     }
   ],
   "history": [
@@ -631,6 +733,10 @@
     {
       "date": "2026-12-29",
       "equity": 1479.67
+    },
+    {
+      "date": "2026-12-30",
+      "equity": 1466.5
     }
   ]
 }
