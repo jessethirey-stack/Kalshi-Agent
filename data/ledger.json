@@ -1,6 +1,6 @@
 {
   "starting_bankroll": 1500.0,
-  "cash": 1361.46,
+  "cash": 1336.46,
   "positions": [
     {
       "id": 1,
@@ -19,7 +19,7 @@
       "opened": "2026-12-24",
       "end_date": "2027-01-01T14:59:00+00:00",
       "status": "open",
-      "mark": 0.305,
+      "mark": 0.235,
       "payout": null,
       "pnl": null,
       "settled": null
@@ -41,7 +41,7 @@
       "opened": "2026-12-24",
       "end_date": "2027-01-01T05:00:00+00:00",
       "status": "open",
-      "mark": 0.8035,
+      "mark": 0.757,
       "payout": null,
       "pnl": null,
       "settled": null
@@ -63,7 +63,7 @@
       "opened": "2026-12-24",
       "end_date": "2026-12-31T21:00:00+00:00",
       "status": "open",
-      "mark": 0.685,
+      "mark": 0.995,
       "payout": null,
       "pnl": null,
       "settled": null
@@ -128,11 +128,11 @@
       "reasoning": "news_analyst: AAA national average was $3.329 on Dec 29, already below $3.33 and falling about 0.6 cents a day for four straight days. It would need to reverse and rise above $3.33 by Dec 31, which is unlikely. | base_rate: AAA national average was $3.329 on Dec 29, already below $3.33 and falling about 0.6 cents a day. Extending the trend gives roughly $3.315 on Dec 31. A rise above $3.33 within two days would need an unusual reversal. | skeptic: AAA national average was $3.329 on Dec 29, already below the 3.33 threshold, and falling about 0.6 cents a day. Crude is soft (WTI near $80). A rebound above 3.33 by Dec 31 is unlikely. The 91% market price looks stale.",
       "opened": "2026-12-29",
       "end_date": "2026-12-31T04:59:00+00:00",
-      "status": "open",
-      "mark": 0.01,
-      "payout": null,
-      "pnl": null,
-      "settled": null
+      "status": "settled",
+      "mark": 0.0,
+      "payout": 0.0,
+      "pnl": -25.0,
+      "settled": "2026-12-31"
     },
     {
       "id": 7,
@@ -151,7 +151,29 @@
       "opened": "2026-12-30",
       "end_date": "2027-01-04T04:59:00+00:00",
       "status": "open",
-      "mark": 0.5475,
+      "mark": 0.225,
+      "payout": null,
+      "pnl": null,
+      "settled": null
+    },
+    {
+      "id": 8,
+      "market_id": "KXBTCD-27JAN0117-T48499.99",
+      "venue": "kalshi",
+      "ref": "KXBTCD-27JAN0117-T48499.99",
+      "question": "BTC price on Jan 1, 2027 at 5pm EST?: $48,500 or above",
+      "url": "https://kalshi.com/markets/kxbtcd",
+      "side": "YES",
+      "entry_price": 0.802,
+      "stake": 25.0,
+      "shares": 31.171603417405223,
+      "p_model": 0.91,
+      "edge": 0.108,
+      "reasoning": "news_analyst: BTC is about $51,000 on Dec 31, roughly 5% above the $48,500 threshold, with about 32 hours to resolution. At about 2.5% daily volatility that is roughly 1.7 standard deviations, so about 95% before a fat-tail and recent-volatility discount. | base_rate: BTC spot is about $51,000 on Dec 31, about 5% above the $48,500 threshold, with roughly 27 hours to expiry. At a daily volatility of 2.5\u20133%, a 5% drop is about 1.8 standard deviations. I allowed extra for fat tails and small BRTI differences. | skeptic: BTC ~$50.4-51k on Dec 31 versus $48.5k threshold, about 4-5% cushion with ~26 hours left. Volatility is high after a short squeeze that could retrace, but a drop below $48.5k is roughly a 1.5 sigma move. The market's 78% looks stale or too low.",
+      "opened": "2026-12-31",
+      "end_date": "2027-01-01T22:00:00+00:00",
+      "status": "open",
+      "mark": 0.802,
       "payout": null,
       "pnl": null,
       "settled": null
@@ -176,7 +198,7 @@
       "p_model": 0.8167,
       "p_market": 0.8115,
       "end_date": "2026-12-31T15:00:00+00:00",
-      "outcome": null
+      "outcome": 1
     },
     {
       "market_id": "KXRT-WER-75",
@@ -246,7 +268,7 @@
       "p_model": 0.8433,
       "p_market": 0.928,
       "end_date": "2026-12-31T15:00:00+00:00",
-      "outcome": null
+      "outcome": 1
     },
     {
       "market_id": "KXBTCY-27JAN0100-B47500",
@@ -386,7 +408,7 @@
       "p_model": 0.07,
       "p_market": 0.073,
       "end_date": "2026-12-31T15:00:00+00:00",
-      "outcome": null
+      "outcome": 0
     },
     {
       "market_id": "KXGTA6UNITS-01JAN27-T33000000",
@@ -406,7 +428,7 @@
       "p_model": 0.8467,
       "p_market": 0.795,
       "end_date": "2026-12-31T04:59:00+00:00",
-      "outcome": null
+      "outcome": 1
     },
     {
       "market_id": "KXHORMUZWEEKLY-26DEC27-T17",
@@ -486,7 +508,7 @@
       "p_model": 0.8433,
       "p_market": 0.8775,
       "end_date": "2026-12-31T15:00:00+00:00",
-      "outcome": null
+      "outcome": 1
     },
     {
       "market_id": "KXBTCY-27JAN0100-B47500",
@@ -516,7 +538,7 @@
       "p_model": 0.9,
       "p_market": 0.945,
       "end_date": "2026-12-31T04:59:00+00:00",
-      "outcome": null
+      "outcome": 1
     },
     {
       "market_id": "KXRT-CHI-60",
@@ -566,7 +588,7 @@
       "p_model": 0.8867,
       "p_market": 0.8625,
       "end_date": "2026-12-31T15:00:00+00:00",
-      "outcome": null
+      "outcome": 1
     },
     {
       "market_id": "KXBTCY-27JAN0100-B47500",
@@ -586,7 +608,7 @@
       "p_model": 0.0733,
       "p_market": 0.91,
       "end_date": "2026-12-31T04:59:00+00:00",
-      "outcome": null
+      "outcome": 1
     },
     {
       "market_id": "KXROLEINPRODUCTIONDOOMSDAY-TEY",
@@ -707,6 +729,86 @@
       "p_market": 0.73,
       "end_date": "2027-02-08T15:00:00+00:00",
       "outcome": null
+    },
+    {
+      "market_id": "KXFEDDECISION-27JAN-H25",
+      "venue": "kalshi",
+      "question": "Fed decision in Jan 2027?: Hike 25bps",
+      "date": "2026-12-31",
+      "p_model": 0.86,
+      "p_market": 0.895,
+      "end_date": "2027-01-27T18:59:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXRT-SLAY-60",
+      "venue": "kalshi",
+      "question": "Slayground \u00b7 Rotten Tomatoes score: Above 60",
+      "date": "2026-12-31",
+      "p_model": 0.9133,
+      "p_market": 0.935,
+      "end_date": "2027-02-01T15:00:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXRT-KAR-60",
+      "venue": "kalshi",
+      "question": "Karoshi \u00b7 Rotten Tomatoes score: Above 60",
+      "date": "2026-12-31",
+      "p_model": 0.4233,
+      "p_market": 0.425,
+      "end_date": "2027-02-08T15:00:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXRT-NAR-45",
+      "venue": "kalshi",
+      "question": "Narnia: The Magician's Nephew \u00b7 Rotten Tomatoes score: Above 45",
+      "date": "2026-12-31",
+      "p_model": 0.8833,
+      "p_market": 0.825,
+      "end_date": "2027-02-15T15:00:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXRT-ICEA-10",
+      "venue": "kalshi",
+      "question": "Ice Age: Boiling Point \u00b7 Rotten Tomatoes score: Above 10",
+      "date": "2026-12-31",
+      "p_model": 0.87,
+      "p_market": 0.795,
+      "end_date": "2027-02-08T15:00:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXRT-BEE-45",
+      "venue": "kalshi",
+      "question": "The Beekeeper 2 \u00b7 Rotten Tomatoes score: Above 45",
+      "date": "2026-12-31",
+      "p_model": 0.8567,
+      "p_market": 0.915,
+      "end_date": "2027-01-18T15:00:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXBTCD-27JAN0117-T48499.99",
+      "venue": "kalshi",
+      "question": "BTC price on Jan 1, 2027 at 5pm EST?: $48,500 or above",
+      "date": "2026-12-31",
+      "p_model": 0.91,
+      "p_market": 0.775,
+      "end_date": "2027-01-01T22:00:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXROLEINPRODUCTIONDOOMSDAY-TEY",
+      "venue": "kalshi",
+      "question": "Avengers: Doomsday Cast: Teyonah Parris as Monica Rambeau?",
+      "date": "2026-12-31",
+      "p_model": 0.2567,
+      "p_market": 0.185,
+      "end_date": "2027-01-02T04:59:00+00:00",
+      "outcome": null
     }
   ],
   "history": [
@@ -737,6 +839,10 @@
     {
       "date": "2026-12-30",
       "equity": 1466.5
+    },
+    {
+      "date": "2026-12-31",
+      "equity": 1464.1
     }
   ]
 }
