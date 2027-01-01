@@ -1,6 +1,6 @@
 {
   "starting_bankroll": 1500.0,
-  "cash": 1336.46,
+  "cash": 1463.85,
   "positions": [
     {
       "id": 1,
@@ -18,11 +18,11 @@
       "reasoning": "news_analyst: Waltz becomes press secretary Jan 1, and CFR reports he is scheduled to leave the UN post Dec 31, inside the window. The main risk is that his resignation is formally effective Jan 1, which would resolve No. | base_rate: Trump announced Waltz becomes press secretary Jan 1. CFR reports he is scheduled to leave the UN post December 31, and the Washington Post says he leaves at year-end. Main risk is the formal departure date landing on Jan 1 or slipping. | skeptic: Multiple outlets (CFR, Washington Times, Fox) report Waltz is scheduled to leave the UN post on Dec 31/end of December, starting as press secretary Jan 1. Residual risk is a formal Jan 1 effective date or resolution ambiguity.",
       "opened": "2026-12-24",
       "end_date": "2027-01-01T14:59:00+00:00",
-      "status": "open",
-      "mark": 0.235,
-      "payout": null,
-      "pnl": null,
-      "settled": null
+      "status": "settled",
+      "mark": 1.0,
+      "payout": 34.5,
+      "pnl": 9.5,
+      "settled": "2027-01-01"
     },
     {
       "id": 2,
@@ -40,11 +40,11 @@
       "reasoning": "news_analyst: BTC is about $47,000 on Dec 24 and needs a roughly 6.4% gain within a week to reach $50,000. At the volatility I assumed, that is roughly a 20% chance, and I shaded it down for quiet holiday trading. Overshooting $55,000 is very unlikely. | base_rate: BTC is about $47,000 with seven days left. Reaching $50,000 needs roughly a 6.4% gain, about 0.9 standard deviations. Overshooting $55,000 is very unlikely. A recent rally near $49,600 faded. | skeptic: BTC is about $47k on Dec 24, so the bucket needs a 6.4\u201317% gain in 7 days. With about 7% weekly volatility that is roughly 15%. The market's 30% looks too high, and I found no catalyst that explains it.",
       "opened": "2026-12-24",
       "end_date": "2027-01-01T05:00:00+00:00",
-      "status": "open",
-      "mark": 0.757,
-      "payout": null,
-      "pnl": null,
-      "settled": null
+      "status": "settled",
+      "mark": 1.0,
+      "payout": 34.31,
+      "pnl": 9.31,
+      "settled": "2027-01-01"
     },
     {
       "id": 3,
@@ -62,11 +62,11 @@
       "reasoning": "news_analyst: The S&P was ~7,400 on Dec 24 (up 0.2\u20130.4% intraday from 7,378), right at the bucket's lower edge. With four trading days left and ~1.8% volatility, a close above 7,400 is about 51% likely and above 7,600 about 8%. | base_rate: The S&P closed at 7,378.44 on Dec 23. It needs about +0.3% to reach 7,400, with five sessions left. The chance of ending at or above 7,400 is about 46%, and above 7,600 about 7%, leaving roughly 39\u201340% for the bucket. | skeptic: S&P closed 7,378 on Dec 23 and was up ~0.2-0.4% on the Dec 24 half day, so it sits right at the 7,400 floor. Four trading days remain, so it's roughly a coin flip, with under 5% tail risk above 7,600. I could not confirm the Dec 24 close.",
       "opened": "2026-12-24",
       "end_date": "2026-12-31T21:00:00+00:00",
-      "status": "open",
-      "mark": 0.995,
-      "payout": null,
-      "pnl": null,
-      "settled": null
+      "status": "settled",
+      "mark": 1.0,
+      "payout": 58.58,
+      "pnl": 33.58,
+      "settled": "2027-01-01"
     },
     {
       "id": 4,
@@ -151,7 +151,7 @@
       "opened": "2026-12-30",
       "end_date": "2027-01-04T04:59:00+00:00",
       "status": "open",
-      "mark": 0.225,
+      "mark": 0.345,
       "payout": null,
       "pnl": null,
       "settled": null
@@ -173,7 +173,7 @@
       "opened": "2026-12-31",
       "end_date": "2027-01-01T22:00:00+00:00",
       "status": "open",
-      "mark": 0.802,
+      "mark": 0.835,
       "payout": null,
       "pnl": null,
       "settled": null
@@ -218,7 +218,7 @@
       "p_model": 0.1467,
       "p_market": 0.2975,
       "end_date": "2027-01-01T05:00:00+00:00",
-      "outcome": null
+      "outcome": 0
     },
     {
       "market_id": "KXBTCD-26DEC2517-T49499.99",
@@ -238,7 +238,7 @@
       "p_model": 0.4533,
       "p_market": 0.605,
       "end_date": "2026-12-31T21:00:00+00:00",
-      "outcome": null
+      "outcome": 0
     },
     {
       "market_id": "KXTRUMPADMINLEAVE-26DEC31-MWAL",
@@ -248,7 +248,7 @@
       "p_model": 0.8533,
       "p_market": 0.69,
       "end_date": "2027-01-01T14:59:00+00:00",
-      "outcome": null
+      "outcome": 1
     },
     {
       "market_id": "KXRT-BEE-50",
@@ -278,7 +278,7 @@
       "p_model": 0.42,
       "p_market": 0.383,
       "end_date": "2027-01-01T05:00:00+00:00",
-      "outcome": null
+      "outcome": 1
     },
     {
       "market_id": "KXRT-WER-77",
@@ -388,7 +388,7 @@
       "p_model": 0.0733,
       "p_market": 0.0915,
       "end_date": "2027-01-01T05:00:00+00:00",
-      "outcome": null
+      "outcome": 0
     },
     {
       "market_id": "KXOSCARNOMPIC-27-YOU",
@@ -418,7 +418,7 @@
       "p_model": 0.0633,
       "p_market": 0.055,
       "end_date": "2027-01-01T05:00:00+00:00",
-      "outcome": null
+      "outcome": 0
     },
     {
       "market_id": "KXAAAGASM-26DEC31-3.30",
@@ -448,7 +448,7 @@
       "p_model": 0.0267,
       "p_market": 0.0655,
       "end_date": "2027-01-01T05:00:00+00:00",
-      "outcome": null
+      "outcome": 0
     },
     {
       "market_id": "KXRT-REMA-50",
@@ -518,7 +518,7 @@
       "p_model": 0.65,
       "p_market": 0.557,
       "end_date": "2027-01-01T05:00:00+00:00",
-      "outcome": null
+      "outcome": 1
     },
     {
       "market_id": "KXRT-REMA-35",
@@ -598,7 +598,7 @@
       "p_model": 0.6933,
       "p_market": 0.682,
       "end_date": "2027-01-01T05:00:00+00:00",
-      "outcome": null
+      "outcome": 1
     },
     {
       "market_id": "KXAAAGASM-26DEC31-3.33",
@@ -648,7 +648,7 @@
       "p_model": 0.4267,
       "p_market": 0.365,
       "end_date": "2026-12-31T21:00:00+00:00",
-      "outcome": null
+      "outcome": 1
     },
     {
       "market_id": "KXBTCY-27JAN0100-B47500",
@@ -658,7 +658,7 @@
       "p_model": 0.78,
       "p_market": 0.7495,
       "end_date": "2027-01-01T05:00:00+00:00",
-      "outcome": null
+      "outcome": 1
     },
     {
       "market_id": "KXINXY-26DEC31H1600-B7300",
@@ -668,7 +668,7 @@
       "p_model": 0.6833,
       "p_market": 0.625,
       "end_date": "2026-12-31T21:00:00+00:00",
-      "outcome": null
+      "outcome": 1
     },
     {
       "market_id": "KXBTCD-27JAN0117-T46499.99",
@@ -809,6 +809,86 @@
       "p_market": 0.185,
       "end_date": "2027-01-02T04:59:00+00:00",
       "outcome": null
+    },
+    {
+      "market_id": "KXAAAGASW-27JAN04-3.3300",
+      "venue": "kalshi",
+      "question": "US gas prices this week: Above 3.3300",
+      "date": "2027-01-01",
+      "p_model": 0.39,
+      "p_market": 0.935,
+      "end_date": "2027-01-04T04:59:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXRT-REMA-50",
+      "venue": "kalshi",
+      "question": "Remain \u00b7 Rotten Tomatoes score: Above 50",
+      "date": "2027-01-01",
+      "p_model": 0.7433,
+      "p_market": 0.83,
+      "end_date": "2027-02-08T15:00:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXRT-ART-88",
+      "venue": "kalshi",
+      "question": "Artificial \u00b7 Rotten Tomatoes score: Above 88",
+      "date": "2027-01-01",
+      "p_model": 0.63,
+      "p_market": 0.635,
+      "end_date": "2027-01-11T15:00:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXCPICORE-26DEC-T0.0",
+      "venue": "kalshi",
+      "question": "Core CPI in December: Above 0.0%",
+      "date": "2027-01-01",
+      "p_model": 0.96,
+      "p_market": 0.915,
+      "end_date": "2027-01-13T13:25:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXRT-KAR-45",
+      "venue": "kalshi",
+      "question": "Karoshi \u00b7 Rotten Tomatoes score: Above 45",
+      "date": "2027-01-01",
+      "p_model": 0.6233,
+      "p_market": 0.655,
+      "end_date": "2027-02-08T15:00:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXRT-SLAY-75",
+      "venue": "kalshi",
+      "question": "Slayground \u00b7 Rotten Tomatoes score: Above 75",
+      "date": "2027-01-01",
+      "p_model": 0.78,
+      "p_market": 0.805,
+      "end_date": "2027-02-01T15:00:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXIMPEACH-27-MAR01",
+      "venue": "kalshi",
+      "question": "Will the House impeach Trump?: Before Mar 1, 2027",
+      "date": "2027-01-01",
+      "p_model": 0.0633,
+      "p_market": 0.125,
+      "end_date": "2027-03-01T15:00:00+00:00",
+      "outcome": null
+    },
+    {
+      "market_id": "KXJENSENOUT-26-01MAR27",
+      "venue": "kalshi",
+      "question": "Jensen out as NVIDIA CEO?: Before Mar 1, 2027",
+      "date": "2027-01-01",
+      "p_model": 0.0733,
+      "p_market": 0.105,
+      "end_date": "2027-03-01T15:00:00+00:00",
+      "outcome": null
     }
   ],
   "history": [
@@ -843,6 +923,10 @@
     {
       "date": "2026-12-31",
       "equity": 1464.1
+    },
+    {
+      "date": "2027-01-01",
+      "equity": 1505.63
     }
   ]
 }
